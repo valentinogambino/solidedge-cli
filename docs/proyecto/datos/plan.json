@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "nombre": "SE-cli",
+  "clave": "se-cli",
+  "titulo": "Proyecto: SE-cli",
+  "actualizado": "2026-11-27",
+  "resumen": "CLI propia para manejar Solid Edge 2026 por COM desde la terminal y desde los agentes, para dejar de depender del MCP de terceros. El plan por fases con sus criterios tildables, la referencia de comandos, las equivalencias con el MCP y los riesgos de Community Edition están en la sección propia «Plan interactivo y referencia».",
+  "hallazgos": []
+ },
+ "fases": [
+  {
+   "id": "f0",
+   "titulo": "F0 · Smoke test",
+   "objetivo": "Antes de escribir la CLI, comprobar en tu instalación que COM responde y medir qué limita Community Edition.",
+   "criterio_de_listo": "COM conecta y .Version devuelve 226.x; Extrusión creada sin diálogos bloqueantes; STEP abre en otro visor; Anotado si el PDF del Draft lleva marca de agua"
+  },
+  {
+   "id": "f1",
+   "titulo": "F1 · Núcleo COM",
+   "objetivo": "Una capa propia que todos los comandos usan para hablar con Solid Edge de forma estable.",
+   "criterio_de_listo": "Tests con COM falso pasan sin Solid Edge; Cortar Solid Edge a mitad de comando da error claro, no cuelgue; constants.py regenerable con un comando"
+  },
+  {
+   "id": "f2",
+   "titulo": "F2 · Sesión y docs",
+   "objetivo": "Lo básico de todos los días: conectar, abrir, crear, guardar y cerrar.",
+   "criterio_de_listo": "docs list muestra tipo y ruta de cada documento abierto; new part + save-as deja un .par válido; close --no-save no pregunta nada"
+  },
+  {
+   "id": "f3",
+   "titulo": "F3 · Datos",
+   "objetivo": "Leer y cambiar los datos del modelo sin abrir diálogos.",
+   "criterio_de_listo": "vars set ancho 120mm se refleja en el modelo; mass --json coincide con Inspeccionar > Propiedades físicas; asm tree muestra niveles anidados"
+  },
+  {
+   "id": "f4",
+   "titulo": "F4 · Export y Draft",
+   "objetivo": "Sacar archivos para fabricar o compartir, de a uno o por lote.",
+   "criterio_de_listo": "Lote de 5 piezas exporta sin intervención; draft from-part crea 3 vistas + iso; flat-dxf abre en LibreCAD"
+  },
+  {
+   "id": "f5",
+   "titulo": "F5 · Modelado + escape",
+   "objetivo": "Croquis y operaciones simples, más un comando genérico para todo lo que no tenga comando propio.",
+   "criterio_de_listo": "Cubo con agujero creado solo con comandos se; com get Application.ActiveDocument.Name funciona; --readonly rechaza set, save y export"
+  },
+  {
+   "id": "f6",
+   "titulo": "F6 · Claude Code",
+   "objetivo": "Que Claude Code CLI use se de forma profesional en lugar del MCP, y apagar el MCP sin borrar nada.",
+   "criterio_de_listo": "Un agente resuelve una tarea real solo con la skill; Tabla de paridad completa; MCP desactivado una semana sin extrañarlo"
+  },
+  {
+   "id": "f7",
+   "titulo": "F7 · Claude Desktop",
+   "objetivo": "Cuando la CLI esté terminada, dejarla disponible también en Claude Desktop, instalable con doble clic.",
+   "criterio_de_listo": "La extensión se instala en Claude Desktop sin pasos manuales; Claude Desktop exporta un STEP pedido en lenguaje natural; Las respuestas coinciden con se --json"
+  }
+ ],
+ "armario": [
+  {
+   "titulo": "Armario del proyecto",
+   "texto": "Definido en devenv/armarios/coding/solidedge-cli.yaml: CLI propia `se` para Solid Edge (COM). Sin MCPs: reemplaza al MCP solidedge.",
+   "tabla": {
+    "columnas": [
+     "Campo",
+     "Valor"
+    ],
+    "filas": [
+     [
+      "proyecto",
+      "coding/solidedge-cli"
+     ],
+     [
+      "reglas",
+      "coding/solidedge-cli/rules.md"
+     ],
+     [
+      "versionado",
+      "false"
+     ]
+    ]
+   }
+  }
+ ],
+ "estructura": [
+  {
+   "titulo": "Estructura del repo",
+   "codigo": "solidedge-cli/\n  .claude-plugin/\n  .github/workflows/ci.yml\n  .specify/\n  AGENTS.md\n  CLAUDE.md\n  LICENSE\n  README.md\n  justfile\n  mcpb/              (extensión de Claude Desktop: manifest.json, server/, README.md)\n  pyproject.toml\n  scripts/           (empaquetar_mcpb.ps1, gen_constants.py, smoke.py)\n  skills/solidedge-cli/   (SKILL.md y reference/)\n  src/se_cli/        (cli.py, commands/, core/, mcp_server.py, ...)\n  tests/\n  uv.lock\n  docs/proyecto/     (fuente de este documento)"
+  },
+  {
+   "titulo": "Estructura local (fuera de git)",
+   "texto": "Según .gitignore: .venv/, dist/, out/, build/, *.egg-info/, __pycache__/, .pytest_cache/, .ruff_cache/, .claude/skills/ y .agents/skills/."
+  }
+ ],
+ "tests": [
+  {
+   "titulo": "Comandos del proyecto",
+   "items": [
+    "just test (o uv run pytest): suite de pytest en tests/, sin las pruebas marcadas live",
+    "just lint: uv run ruff check .",
+    "just fmt: uv run ruff format .",
+    "CI (.github/workflows/ci.yml): uv sync, uv run pytest, uv run ruff check ., uv run ruff format --check ."
+   ],
+   "texto": "Las pruebas marcadas live requieren Solid Edge abierto y quedan fuera por defecto (addopts: -m \"not live\"). tests/ incluye el COM falso (com_falso.py) para correr sin Solid Edge."
+  }
+ ],
+ "documentacion": [
+  {
+   "titulo": "Dónde está cada cosa",
+   "items": [
+    "README.md: requisitos, instalación y un ejemplo por cada comando",
+    "AGENTS.md: punto de entrada de las reglas del alcance",
+    "skills/solidedge-cli/SKILL.md y skills/solidedge-cli/reference/ (comandos, errores, recetas, sketch-profile)",
+    "mcpb/README.md: extensión de Claude Desktop"
+   ]
+  }
+ ]
+}
