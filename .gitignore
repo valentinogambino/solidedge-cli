@@ -8,5 +8,6 @@ __pycache__/
 .ruff_cache/
 out/
 .ipynb_checkpoints/
-.claude/skills/
+.claude/skills/*
+!.claude/skills/speckit-*/
 .agents/skills/
