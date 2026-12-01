@@ -12,3 +12,6 @@ out/
 !.claude/skills/speckit-*/
 .agents/skills/*
 !.agents/skills/speckit-*/
+
+# Fuente local del artifact de plan (no se publica)
+docs/proyecto/

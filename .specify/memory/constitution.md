@@ -1,6 +1,6 @@
 # Constitución de solidedge-cli
 
-Las reglas vigentes tienen una única fuente: `C:/Users/Valentino/workspace/knowledge/agents/coding/solidedge-cli/rules.md`.
+Las reglas vigentes tienen una única fuente: `~/workspace/knowledge/agents/coding/solidedge-cli/rules.md`.
 Leerlas y seguirlas al empezar cada tarea.
 
 - Cada task empieza con un test que falla; después se implementa y verifica.
