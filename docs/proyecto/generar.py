@@ -15,12 +15,14 @@ Fuentes:
 import argparse
 import importlib.util
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-PROYECTO = Path(r"C:\Users\Valentino\workspace\devenv\docs\plantillas\proyecto\generar_ejemplo.py")
+DEVENV = Path(os.environ.get("DEVENV_DIR") or Path.home() / "workspace" / "devenv")
+PROYECTO = DEVENV / "docs" / "plantillas" / "proyecto" / "generar_ejemplo.py"
 APP = AQUI / "app" / "plan-se-cli.html"
 DATOS = AQUI / "datos" / "plan.json"
 SALIDA = AQUI / "proyecto.html"
