@@ -2,6 +2,6 @@
 
 Antes de responder o trabajar en este alcance, leer y seguir las reglas de:
 
-@~/workspace/knowledge/agents/coding/solidedge-cli/rules.md
+@C:/Users/Valentino/workspace/knowledge/agents/coding/solidedge-cli/rules.md
 
-Al empezar trabajo relevante, leer `~/workspace/knowledge/agents/coding/solidedge-cli/context.md` y `~/workspace/knowledge/agents/coding/solidedge-cli/state.md`; ahí están el contexto y los pendientes.
+Al empezar trabajo relevante, leer `C:/Users/Valentino/workspace/knowledge/agents/coding/solidedge-cli/context.md` y `C:/Users/Valentino/workspace/knowledge/agents/coding/solidedge-cli/state.md`; ahí están el contexto y los pendientes.
